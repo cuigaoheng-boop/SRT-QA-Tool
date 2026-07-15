@@ -1,0 +1,53 @@
+┌─────────────────────────────────────────────────────────────┐
+│           SRT 字幕质检工具 · Windows 使用指南                  │
+└─────────────────────────────────────────────────────────────┘
+
+【第 1 步：解压】
+
+  把收到的 zip 解压到任意文件夹，例如：
+    C:\Program Files\SRT-QA-Tool\
+  或桌面一个文件夹。
+
+
+【第 2 步：启动】
+
+  双击文件夹里的 「SRT-QA-Tool.exe」。
+
+  如果 Windows 弹出「Windows 已保护你的电脑 / SmartScreen」：
+    点「更多信息」→「仍要运行」
+  （因为没有买微软付费签名，会拦一下，一次性就好）
+
+
+【第一次跑会下载语音模型（约 484 MB）】
+
+  这是 Whisper 的语音识别模型，需要联网下载一次。
+  下载完成后会缓存到电脑里，之后可不联网使用。
+  下载位置：%USERPROFILE%\.cache\huggingface\
+
+
+【数据位置】
+
+  项目档案：%APPDATA%\SRT-QA-Tool\projects\
+  PDF 报告：%APPDATA%\SRT-QA-Tool\reports\
+  转写缓存：%APPDATA%\SRT-QA-Tool\.whisper_cache\
+  设置文件：%APPDATA%\SRT-QA-Tool\settings.json
+
+  快速打开：Win + R → 输入  %APPDATA%\SRT-QA-Tool  → 回车
+
+
+【卸载】
+
+  删除解压出来的整个文件夹即可。
+  彻底卸载再删：%APPDATA%\SRT-QA-Tool\
+
+
+【常见问题】
+
+  Q：杀毒软件报毒？
+  A：这是 PyInstaller 打包的常见误报。把文件夹加入白名单即可。
+
+  Q：拖入网络盘上的文件没反应 / 报错？
+  A：先确认路径能在资源管理器里打开；必要时把文件拷到本地再跑。
+
+  Q：中文 PDF 报告乱码？
+  A：本机需有 Windows 自带中文字体（微软雅黑 / 黑体通常都有）。

@@ -1,0 +1,62 @@
+┌─────────────────────────────────────────────────────────────┐
+│              SRT 字幕质检工具 · 安装指南                       │
+└─────────────────────────────────────────────────────────────┘
+
+【第 1 步：安装】
+
+  把左边的「SRT-QA-Tool」图标，拖到右边的「Applications」文件夹。
+  完成。
+
+
+【第 2 步：第一次打开（重要！）】
+
+  因为不是从 App Store 装的，macOS 会拦一下。
+  正确的开法是：
+
+    打开「访达 / Finder」→ 进「应用程序」
+       ↓
+    找到「SRT-QA-Tool」
+       ↓
+    ★ 按住 Control 键 + 点一下图标   或   右键点图标
+       ↓
+    在菜单里选「打开」（不是双击）
+       ↓
+    弹窗里再点一次「打开」
+
+  → 完成。以后双击就能直接开。
+
+
+【遇到"已损坏，移到废纸篓"怎么办？】
+
+  打开「终端 / Terminal」(应用程序 → 实用工具 → 终端)
+  把下面这行原样粘贴进去，回车：
+
+    xattr -cr /Applications/SRT-QA-Tool.app
+
+  然后再用「右键 → 打开」的方法启动一次。
+
+
+【第一次跑会下载语音模型（约 484 MB）】
+
+  这是 Whisper 的英文识别模型，需要联网下载一次。
+  下载完成后会缓存到电脑里，之后不再需要联网。
+  下载位置：~/.cache/huggingface/
+
+
+【如果跑批量项目时弹"权限被拒绝"】
+
+  打开「系统设置」→「隐私与安全性」→「文件与文件夹」
+  确认勾选了：
+    - 移除存储 (Removable Volumes)
+    - 网络存储 (Network Volumes)
+    - 桌面文件夹 / 下载项 / 文稿
+
+
+【数据位置】
+
+  项目档案：~/Library/Application Support/SRT-QA-Tool/projects/
+  PDF 报告：~/Library/Application Support/SRT-QA-Tool/reports/
+  转写缓存：~/Library/Application Support/SRT-QA-Tool/.whisper_cache/
+
+  卸载只需删除「应用程序」里的 SRT-QA-Tool。
+  彻底卸载顺便删 ~/Library/Application Support/SRT-QA-Tool/。

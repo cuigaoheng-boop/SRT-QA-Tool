@@ -1,0 +1,41 @@
+# ===== SRT 字幕质检工具依赖 =====
+# 安装命令：pip install -r requirements.txt
+# 说明：使用 >= 让 pip 自动挑选与你 Python 版本兼容的最新版本
+
+# --- 字幕处理 ---
+pysrt>=1.1.2            # 读写 .srt 字幕文件
+srt>=3.5.3              # 备用字幕库，API 更现代
+
+# --- 音频处理 ---
+pydub>=0.25.1           # 音频切片、格式转换（简单易用）
+librosa>=0.10.2         # 音频分析（音量、静音检测、特征提取）
+soundfile>=0.12.1       # librosa 的音频读写后端
+numpy>=1.26.0           # 数值计算（librosa 依赖）
+imageio-ffmpeg>=0.5.1   # 内置 ffmpeg 二进制（无需 brew install ffmpeg）
+
+# --- 语音识别与时间轴对齐 ---
+faster-whisper>=1.1.0   # 高性能 Whisper，可输出逐词时间戳
+ctranslate2>=4.6.1      # faster-whisper 的推理引擎
+
+# --- 文本比对与相似度 ---
+rapidfuzz>=3.9.6        # 快速字符串相似度（比对 ASR 文本和字幕）
+jieba>=0.42.1           # 中文分词（中文字幕必备）
+
+# --- PDF 解析（用于剧本对比） ---
+pdfplumber>=0.11.0      # 解析剧本 PDF，提取每行文本和布局信息
+
+# --- 文本质检（拼写/语法） ---
+pyspellchecker>=0.8.0   # 英语拼写检查（B 类拼写错误）
+
+# --- 报告生成 ---
+pandas>=2.2.2           # 数据整理与汇总
+openpyxl>=3.1.5         # 导出 Excel 报告（.xlsx）
+reportlab>=4.0.0
+
+# --- 进度与日志（可选但实用）---
+tqdm>=4.66.5            # 终端进度条
+rich>=13.8.0            # 美化终端输出
+
+# === UI 与打包 (桌面应用) ===
+PySide6>=6.5.0          # Qt for Python (UI 框架)
+pyinstaller>=6.0.0      # 打包为 .app / .exe
